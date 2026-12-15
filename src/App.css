@@ -1,0 +1,445 @@
+/* ===== Базовый контейнер ===== */
+.app-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #0f172a;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* ===== Заголовок ===== */
+.game-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.game-header h1 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  background: linear-gradient(135deg, #047857, #10b981, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.game-header p {
+  margin: 0 auto;
+  max-width: 480px;
+  color: #64748b;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.game-header strong {
+  color: #059669;
+  font-weight: 700;
+}
+
+/* ===== Плашки статистики ===== */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.stat-badge {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 16px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-badge::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #14b8a6, #10b981);
+}
+
+.stat-badge--avg::before {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.stat-badge--best::before {
+  background: linear-gradient(90deg, #059669, #047857);
+}
+
+.stat-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(15, 23, 42, 0.06), 0 14px 28px rgba(15, 23, 42, 0.09);
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.stat-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+/* ===== Игровая область ===== */
+.game-zone {
+  width: 100%;
+  min-height: 280px;
+  border: none;
+  border-radius: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  color: #ffffff;
+  text-align: center;
+  font-family: inherit;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.1s ease, box-shadow 0.25s ease;
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.28);
+}
+
+.game-zone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.18), transparent 60%);
+  pointer-events: none;
+}
+
+.game-zone:active {
+  transform: scale(0.985);
+}
+
+.game-zone.phase-initial {
+  background: linear-gradient(135deg, #10b981, #059669);
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.3);
+}
+
+.game-zone.phase-initial.is-error {
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  box-shadow: 0 12px 32px rgba(245, 158, 11, 0.3);
+}
+
+.game-zone.phase-waiting {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  box-shadow: 0 12px 32px rgba(239, 68, 68, 0.3);
+  cursor: default;
+}
+
+.game-zone.phase-ready {
+  background: linear-gradient(135deg, #34d399, #10b981);
+  box-shadow: 0 12px 32px rgba(52, 211, 153, 0.4);
+  animation: pulse-ready 0.9s ease-in-out infinite;
+}
+
+@keyframes pulse-ready {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55), 0 12px 32px rgba(52, 211, 153, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(52, 211, 153, 0), 0 12px 32px rgba(52, 211, 153, 0.4);
+  }
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.message-title {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.message-sub {
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0.92;
+  line-height: 1.4;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+/* ===== История попыток ===== */
+.history-section {
+  margin-top: 28px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  padding: 20px 22px;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.history-header h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.01em;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.page-btn:hover:not(:disabled) {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.page-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.page-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.page-info {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+  min-width: 44px;
+  text-align: center;
+}
+
+.attempts-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.attempt-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.attempt-item:hover {
+  transform: translateX(2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.attempt-item--best {
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  border-color: #6ee7b7;
+}
+
+.attempt-item--best:hover {
+  border-color: #34d399;
+}
+
+.attempt-number {
+  color: #64748b;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.attempt-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.best-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #059669;
+  color: #ffffff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
+}
+
+.attempt-time {
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+}
+
+/* ===== Тёмная тема ===== */
+@media (prefers-color-scheme: dark) {
+  .app-container {
+    color: #e2e8f0;
+  }
+
+  .game-header p {
+    color: #94a3b8;
+  }
+
+  .stat-badge {
+    background: #1e293b;
+    border-color: #334155;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .stat-label {
+    color: #94a3b8;
+  }
+
+  .stat-value {
+    color: #f1f5f9;
+  }
+
+  .history-section {
+    background: #1e293b;
+    border-color: #334155;
+  }
+
+  .history-header h2 {
+    color: #f1f5f9;
+  }
+
+  .page-btn {
+    background: #0f172a;
+    border-color: #334155;
+    color: #e2e8f0;
+  }
+
+  .page-btn:hover:not(:disabled) {
+    background: #10b981;
+    border-color: #10b981;
+  }
+
+  .page-info {
+    color: #cbd5e1;
+  }
+
+  .attempt-item {
+    background: #0f172a;
+    border-color: #334155;
+  }
+
+  .attempt-item--best {
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.18), rgba(52, 211, 153, 0.1));
+    border-color: #065f46;
+  }
+
+  .attempt-number {
+    color: #94a3b8;
+  }
+
+  .attempt-time {
+    color: #f1f5f9;
+  }
+}
+
+/* ===== Адаптивность ===== */
+@media (max-width: 560px) {
+  .app-container {
+    padding: 24px 16px 48px;
+  }
+
+  .game-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .stats-bar {
+    gap: 8px;
+  }
+
+  .stat-badge {
+    padding: 14px 8px 12px;
+  }
+
+  .stat-value {
+    font-size: 1.05rem;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+  }
+
+  .game-zone {
+    min-height: 220px;
+    padding: 24px;
+    border-radius: 18px;
+  }
+
+  .message-title {
+    font-size: 1.5rem;
+  }
+
+  .history-section {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .attempt-item {
+    padding: 10px 12px;
+    font-size: 0.88rem;
+  }
+}
